@@ -1,0 +1,12 @@
+{
+  "name": "p3_sod",
+  "version": "1.0.0",
+  "description": "proyecto Node.js",
+  "license": "ISC",
+  "author": "Alba García Calvete",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
