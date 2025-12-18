@@ -4,36 +4,55 @@ services:
     container_name: mongo
     restart: unless-stopped
     ports:
-      - "27017:27017" # opcional, solo si quieres acceder desde el host (Compass, etc.)
+      - "27017:27017"
     volumes:
-      - mongo-data:/data/db # persistencia de Mongo
-  # Fragmento del docker-compose.yml
-  aquire:
-    build: 
-      context: ./aquire
-      dockerfile: Dockerfile
-    image: aquire:1.0
-    container_name: aquire
-    restart: unless-stopped
-    depends_on:
-    - mongo 
-    - predict 
-    env_file:
-    - .env.docker
-    ports:
-    - "8080:3000" # Para acceder a tu API REST
-  predict:
+      - mongo-data:/data/db
+
+  acquirer:
     build:
-      context: ./predict
+      context: ./acquirer
       dockerfile: Dockerfile
-    image: predict:1.0 # nombre de imagen (opcional pero útil
-    container_name: predict
+    image: acquirer:1.0
+    container_name: acquirer
     restart: unless-stopped
     depends_on:
-    - mongo
-    env_file:
-    - .env.docker # variables de entorno para este servicio
+      - mongo
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/sodDB
+      - ACQUIRER_PORT=3001
     ports:
-    - "3002:3002" # host:contenedor
+      - "3001:3001"
+
+  predictor:
+    build:
+      context: ./predictor
+      dockerfile: Dockerfile
+    image: predictor:1.0
+    container_name: predictor
+    restart: unless-stopped
+    environment:
+      - PORT=3002
+    ports:
+      - "3002:3002"
+
+  orchestrator:
+    build:
+      context: ./orchestrator
+      dockerfile: Dockerfile
+    image: orchestrator:1.0
+    container_name: orchestrator
+    restart: unless-stopped
+    depends_on:
+      - mongo
+      - acquirer
+      - predictor
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/sodDB
+      - ORCHESTRATOR_PORT=8080
+      - ACQUIRER_URL=http://acquirer:3001
+      - PREDICTOR_URL=http://predictor:3002
+    ports:
+      - "8080:8080"
+
 volumes:
   mongo-data:

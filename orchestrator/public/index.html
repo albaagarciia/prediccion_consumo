@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediccion Consumo Electrico - SOD P3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      color: #333;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+    }
+
+    .info {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    button:disabled {
+      background: #ccc;
+    }
+
+    #result {
+      margin-top: 20px;
+      display: none;
+    }
+
+    #result.show {
+      display: block;
+    }
+
+    .success {
+      background: #d4edda;
+      border: 1px solid #28a745;
+      padding: 15px;
+    }
+
+    .error {
+      background: #f8d7da;
+      border: 1px solid #dc3545;
+      padding: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #f0f0f0;
+      width: 40%;
+    }
+
+    .prediction-big {
+      font-size: 32px;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    pre {
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Prediccion de Consumo Electrico</h1>
+  <p>Universidad de Alicante - SOD Practica 3</p>
+
+  <button id="predictBtn" onclick="runPrediction()">
+    Ejecutar Prediccion
+  </button>
+
+  <div id="result">
+    <h2>Resultado</h2>
+    <div id="resultContent"></div>
+  </div>
+
+  <script>
+    async function runPrediction() {
+      const btn = document.getElementById('predictBtn');
+      const result = document.getElementById('result');
+      const content = document.getElementById('resultContent');
+
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+
+      try {
+        const startTime = Date.now();
+
+        const response = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const data = await response.json();
+        const elapsed = Date.now() - startTime;
+
+        result.className = 'show';
+
+        if (data.success) {
+          const status = "Completado";
+          content.innerHTML = `
+            <div class="success">
+              <p><strong>Estado:</strong> ${status}</p>
+              <p class="prediction-big">${data.prediction.toFixed(4)} kWh</p>
+
+              <table>
+                <tr>
+                  <th>Prediccion</th>
+                  <td>${data.prediction}</td>
+                </tr>
+                <tr>
+                  <th>ID</th>
+                  <td>${data.savedId}</td>
+                </tr>
+                <tr>
+                  <th>Cacheado</th>
+                  <td>${data.cached ? 'Si' : 'No'}</td>
+                </tr>
+                <tr>
+                  <th>Tiempo de respuesta</th>
+                  <td>${elapsed} ms</td>
+                </tr>
+              </table>
+            </div>
+          `;
+        } else {
+          throw new Error(data.error || 'Error desconocido');
+        }
+      } catch (error) {
+        result.className = 'show';
+        content.innerHTML = `
+          <div class="error">
+            <p><strong>Error:</strong> ${error.message}</p>
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ejecutar Prediccion';
+      }
+    }
+  </script>
+</body>
+</html>

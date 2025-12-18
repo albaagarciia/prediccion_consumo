@@ -5,10 +5,16 @@ jspm_packages/
 # Dependencias de Python / Entornos virtuales
 # CRUCIAL para evitar subir TensorFlow, numpy, etc.
 lib/
+lib64
+bin/
+pyvenv.cfg
 __pycache__/
 *.pyc
 *.egg-info
 .pytest_cache
+
+# Temporary files
+temp_export.json
 
 
 # Logs, Caché y archivos temporales

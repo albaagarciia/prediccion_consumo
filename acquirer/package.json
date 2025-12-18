@@ -1,0 +1,13 @@
+{
+  "name": "acquirer",
+  "version": "1.0.0",
+  "description": "Data acquisition microservice for electricity consumption",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.0.0"
+  }
+}
