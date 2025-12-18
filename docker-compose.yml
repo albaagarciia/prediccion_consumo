@@ -10,8 +10,8 @@ services:
   # Fragmento del docker-compose.yml
   aquire:
     build: 
-      context: .
-      dockerfile: Dockerfile.aquire
+      context: ./aquire
+      dockerfile: Dockerfile
     image: aquire:1.0
     container_name: aquire
     restart: unless-stopped
@@ -21,7 +21,7 @@ services:
     env_file:
     - .env.docker
     ports:
-    - "8080:8080" # Para acceder a tu API REST
+    - "8080:3000" # Para acceder a tu API REST
   predict:
     build:
       context: ./predict

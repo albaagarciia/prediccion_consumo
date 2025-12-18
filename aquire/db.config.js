@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const dbUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/SOD_DB';
 
 const connectDB = async () => {
     try {
