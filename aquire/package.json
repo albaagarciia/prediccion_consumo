@@ -1,0 +1,14 @@
+{
+  "name": "aquire-service",
+  "version": "1.0.0",
+  "description": "Servicio Orquestador: adquiere datos, predice y guarda resultados.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "express": "^4.19.2",
+    "mongoose": "^8.3.1"
+  }
+}

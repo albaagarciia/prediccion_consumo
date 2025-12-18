@@ -1,0 +1,11 @@
+node_modules
+
+# Python dependencies and environments
+__pycache__/
+*.pyc
+*.egg-info
+.pytest_cache
+
+# Directorio de entornos virtuales o módulos instalados
+# ESTO ES CRUCIAL PARA SU PROBLEMA:
+lib/
