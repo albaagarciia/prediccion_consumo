@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017" # opcional, solo si quieres acceder desde el host (Compass, etc.)
+    volumes:
+      - mongo-data:/data/db # persistencia de Mongo
+  # Fragmento del docker-compose.yml
+  aquire:
+    build: 
+      context: .
+      dockerfile: Dockerfile.aquire
+    image: aquire:1.0
+    container_name: aquire
+    restart: unless-stopped
+    depends_on:
+    - mongo 
+    - predict 
+    env_file:
+    - .env.docker
+    ports:
+    - "8080:8080" # Para acceder a tu API REST
+  predict:
+    build:
+      context: ./predict
+      dockerfile: Dockerfile
+    image: predict:1.0 # nombre de imagen (opcional pero útil
+    container_name: predict
+    restart: unless-stopped
+    depends_on:
+    - mongo
+    env_file:
+    - .env.docker # variables de entorno para este servicio
+    ports:
+    - "3002:3002" # host:contenedor
+volumes:
+  mongo-data:
