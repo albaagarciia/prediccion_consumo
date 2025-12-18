@@ -13,6 +13,7 @@
     "type": "git",
     "url": "https://agc299@alu.ua.es/albaagarciia/apiRest-producto.git"
   },
+
   "license": "ISC",
   "author": "Alba García Calvete",
   "type": "commonjs",
@@ -28,3 +29,4 @@
     "mongoose": "^9.0.0"
   }
 }
+

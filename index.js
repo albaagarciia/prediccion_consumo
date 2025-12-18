@@ -96,3 +96,4 @@ mongoose.connect('mongodb://mongo:27017/sodDB', {
     console.error('Error de conexión a la base de datos:', err);
     process.exit(1);
 });
+
