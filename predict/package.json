@@ -1,0 +1,23 @@
+{
+    "name": "predict",
+    "version": "1.0.0",
+    "description": "",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "nodemon server.js"
+    },
+    "repository": {
+        "type": "git"
+    },
+    "author": "Iren Lorenzo Fonseca",
+    "license": "ISC",
+    "bugs": {},
+    "dependencies": {
+        "@tensorflow/tfjs-node": "^4.22.0",
+        "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+        "express": "^5.1.0",
+        "mongoose": "^9.0.1",
+        "dotenv": "^16.4.5"
+    }
+}
